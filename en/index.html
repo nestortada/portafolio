@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Néstor Andrés Tabares David</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <nav aria-label="Professional portfolio">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="tools">
+    <a href="../index.html" hreflang="es-CO">Español</a>
+    <button type="button" class="theme" aria-label="Toggle light or dark theme" title="Toggle light or dark theme">◐</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section id="home" class="hero" aria-labelledby="h-home">
+    <h1 id="h-home">Néstor Andrés Tabares David</h1>
+    <p class="lead">Professional portfolio</p>
+  </section>
+  <section id="about" aria-labelledby="h-about">
+    <h2 id="h-about">About</h2>
+    <p>I am studying Industrial Engineering at Universidad de La Sabana, with graduation expected in March 2027. I focus on applied artificial intelligence, process automation and data analysis.</p>
+  </section>
+  <section id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Projects</h2>
+    <div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" class="chip" aria-pressed="true" data-filter="*">All</button><button type="button" class="chip" aria-pressed="false" data-filter="cat:Academic project">Academic project</button><button type="button" class="chip" aria-pressed="false" data-filter="cat:Personal project">Personal project</button><button type="button" class="chip" aria-pressed="false" data-filter="cat:Professional project">Professional project</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:FastAPI">FastAPI</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Docker">Docker</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Gemini">Gemini</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Matplotlib">Matplotlib</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:openpyxl">openpyxl</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:React">React</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Docker Compose">Docker Compose</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:HTTPX">HTTPX</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:NumPy">NumPy</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:pandas">pandas</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:pytest">pytest</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Render">Render</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:SQLite">SQLite</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Uvicorn">Uvicorn</button></div>
+    
+    <div class="grid">
+      <article class="card" data-tags="cat:Personal project|tech:Gemini|tech:Jest|tech:React|tech:React Native|tech:SQLite|tech:TypeScript" aria-labelledby="p-smartfin">
+        <p class="eyebrow">Personal project</p>
+        <h3 id="p-smartfin">SmartFin</h3>
+        <ul class=""><li>SmartFin — React Native application with SQLite, a dashboard, transactions, reconciliation, cards, shared expenses, subscriptions and a Gemini assistant that asks for confirmation.</li></ul>
+        <details>
+          <summary>Show details</summary>
+          <h4>Contribution</h4><ul class=""><li>My contribution: Added SQLite persistence, settings and Android backup.</li><li>My contribution: Implemented write integrity and auditing with SQLite.</li><li>My contribution: Implemented subscriptions with persistence, an assistant and native reminders.</li></ul>
+          <h4>Results</h4><ul class=""><li>The code and reports support transactional integrity, automation with human review and an experimental improvement in query performance. The benchmark used a specific fixture and environment, with additional results and limitations for Android and other queries.</li><li>Baseline median first-page time: 13,290 ms (synthetic legacyTied newest fixture with 100,000 transactions, Node, version 5E.1). — synthetic environment, not production</li><li>Optimized median first-page time: 152 ms (same fixture, Node, version 5E.2). — synthetic environment, not production</li></ul>
+          <h4>Technologies</h4><ul class="tech"><li>Gemini</li><li>Jest</li><li>React</li><li>React Native</li><li>SQLite</li><li>TypeScript</li></ul>
+          <figure class="diagram"><img src="../assets/diagrams/smartfin-en.svg" alt="Reconstruction inferred from the repository: SmartFin" loading="lazy" width="900" height="490"><figcaption>Reconstruction inferred from the repository</figcaption></figure>
+          <h4>Limitations</h4><ul class=""><li>Metrics come from synthetic or simulated environments.</li></ul>
+          <p><a href="https://github.com/nestortada/SmartFin" rel="noopener noreferrer">Repository</a></p>
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Academic project|tech:Docker|tech:FastAPI|tech:Grad-CAM|tech:Matplotlib|tech:openpyxl|tech:PyTorch|tech:React|tech:Render|tech:scikit-learn|tech:Uvicorn" aria-labelledby="p-glaucoai">
+        <p class="eyebrow">Academic project</p>
+        <h3 id="p-glaucoai">GlaucoAI</h3>
+        <ul class=""><li>GlaucoAI — PAPILA preparation pipeline, CNN training and comparison, inference API and an educational frontend with Grad-CAM.</li></ul>
+        <details>
+          <summary>Show details</summary>
+          <h4>Contribution</h4><ul class=""><li>Academic demo built as a team with Ivanna Alejandra Navas Barreto, Nicolás Alonso and Sofia Isabella Endara. It is not a diagnostic tool.</li><li>My contribution: Prepared reproducible patient-level PAPILA splits and tested them.</li><li>My contribution: Integrated ResNet18 and Grad-CAM into a demo with API and frontend.</li><li>My contribution: Merged ResNet34 PR with changes to training/evaluation and to the demo.</li></ul>
+          
+          <h4>Technologies</h4><ul class="tech"><li>Docker</li><li>FastAPI</li><li>Grad-CAM</li><li>Matplotlib</li><li>openpyxl</li><li>PyTorch</li><li>React</li><li>Render</li><li>scikit-learn</li><li>Uvicorn</li></ul>
+          <figure class="diagram"><img src="../assets/diagrams/glaucoai-en.svg" alt="Reconstruction inferred from the repository: GlaucoAI" loading="lazy" width="900" height="770"><figcaption>Reconstruction inferred from the repository</figcaption></figure>
+          
+          <p><a href="https://github.com/AlejandraIvn/DeepLearning" rel="noopener noreferrer">Repository</a></p>
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Academic project|tech:Docker|tech:Docker Compose|tech:FastAPI|tech:Gemini|tech:HTTPX|tech:Matplotlib|tech:NumPy|tech:openpyxl|tech:pandas|tech:pytest" aria-labelledby="p-suite-de-analisis-comercial">
+        <p class="eyebrow">Academic project</p>
+        <h3 id="p-suite-de-analisis-comercial">Commercial Analysis Suite</h3>
+        <ul class=""><li>Web application for analyzing products, benchmarking companies and evaluating B2B opportunities with cited sources.</li></ul>
+        <details>
+          <summary>Show details</summary>
+          <h4>Contribution</h4><ul class=""><li>Academic challenge completed as a team.</li><li>My contribution: I developed the application, with a product dashboard, a benchmarking module with recommendations, and a B2B workflow with scoring rules and a Word report.</li></ul>
+          
+          <h4>Technologies</h4><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>FastAPI</li><li>Gemini</li><li>HTTPX</li><li>Matplotlib</li><li>NumPy</li><li>openpyxl</li><li>pandas</li><li>pytest</li></ul>
+          
+          
+          
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Academic project|tech:FastAPI|tech:Jinja2|tech:Matplotlib|tech:NumPy|tech:pandas|tech:PuLP|tech:SciPy|tech:Uvicorn|tech:Vercel" aria-labelledby="p-planeacion-de-produccion-y-simulacion">
+        <p class="eyebrow">Academic project</p>
+        <h3 id="p-planeacion-de-produccion-y-simulacion">Production Planning and Simulation</h3>
+        <ul class=""><li>Production Planning and Simulation — Web application to edit demand or import it from Excel, generate and disaggregate the aggregate production plan, simulate workstations and export results.</li></ul>
+        <details>
+          <summary>Show details</summary>
+          <h4>Contribution</h4><ul class=""><li>Academic team project. Only my contributions are shown here.</li><li>My contribution: Added Excel input and modeling parameters to the engine, API and interface.</li><li>My contribution: Updated the recommendations generated by the analysis and how they are displayed in the web interface.</li></ul>
+          
+          <h4>Technologies</h4><ul class="tech"><li>FastAPI</li><li>Jinja2</li><li>Matplotlib</li><li>NumPy</li><li>pandas</li><li>PuLP</li><li>SciPy</li><li>Uvicorn</li><li>Vercel</li></ul>
+          <figure class="diagram"><img src="../assets/diagrams/planeacion-de-produccion-y-simulacion-en.svg" alt="Reconstruction inferred from the repository: Production Planning and Simulation" loading="lazy" width="900" height="280"><figcaption>Reconstruction inferred from the repository</figcaption></figure>
+          
+          <p><a href="https://github.com/nestortada/PaginaWebPlaneacion" rel="noopener noreferrer">Repository</a></p>
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Personal project" aria-labelledby="p-supplierintel">
+        <p class="eyebrow">Personal project</p>
+        <h3 id="p-supplierintel">SupplierIntel</h3>
+        <ul class=""><li>SupplierIntel — Application for importing catalogs, enriching data with Apify, calculating purchasing indicators, ranking opportunities and managing tasks and campaigns.</li></ul>
+        <details>
+          <summary>Show details</summary>
+          <h4>Contribution</h4><ul class=""><li>My contribution: Updated real-time API behavior and the handling of jobs, catalogs and profiles.</li><li>My contribution: Vite adjustment for the Tauri development workflow.</li></ul>
+          <h4>Results</h4><ul class=""><li>Workflow that evaluates and ranks purchasing opportunities using a reproducible calculation.</li></ul>
+          
+          
+          
+          <p><a href="https://github.com/nestortada/supplier-intelligence-platform" rel="noopener noreferrer">Repository</a></p>
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Academic project|tech:Docker|tech:Docker Compose|tech:FastAPI|tech:HTTPX|tech:openpyxl|tech:pytest|tech:React|tech:Render|tech:SQLite|tech:Testing Library" aria-labelledby="p-sabana-certificado">
+        <p class="eyebrow">Academic project</p>
+        <h3 id="p-sabana-certificado">Sabana Certificado</h3>
+        <ul class=""><li>Sabana Certificado — Excel/CSV upload and normalization, filters by professor, term, course and component, deduplication of combined sections, hour calculation and report preview.</li></ul>
+        <details>
+          <summary>Show details</summary>
+          <h4>Contribution</h4><ul class=""><li>My contribution: I developed the software, with Excel or CSV upload and validation, hour calculation and reporting, an API with FastAPI and SQLite, and an interface with React and Vite.</li></ul>
+          <h4>Results</h4><ul class=""><li>With this project, team ARCOV won second place in the 2026 IN DES Challenge at Universidad de La Sabana.</li></ul>
+          <h4>Technologies</h4><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>FastAPI</li><li>HTTPX</li><li>openpyxl</li><li>pytest</li><li>React</li><li>Render</li><li>SQLite</li><li>Testing Library</li></ul>
+          <figure class="diagram"><img src="../assets/diagrams/sabana-certificado-en.svg" alt="Reconstruction inferred from the repository: Sabana Certificado" loading="lazy" width="900" height="350"><figcaption>Reconstruction inferred from the repository</figcaption></figure>
+          <h4>Limitations</h4><ul class=""><li>Metrics come from synthetic or simulated environments.</li></ul>
+          
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Personal project" aria-labelledby="p-portafolio-profesional">
+        <p class="eyebrow">Personal project</p>
+        <h3 id="p-portafolio-profesional">Professional portfolio</h3>
+        <ul class=""><li>Project portfolio website with category navigation, translations and accessibility preferences.</li></ul>
+        <details>
+          <summary>Show details</summary>
+          <h4>Contribution</h4><ul class=""><li>My contribution: Redesign, support for accessibility and language preferences.</li><li>My contribution: Updated categories, carousels, translations and theme.</li><li>My contribution: Changed the homepage search flow and contributed a pull request for portfolio entries.</li></ul>
+          <h4>Results</h4><ul class=""><li>The site organizes the projects and adapts to reading preferences.</li></ul>
+          
+          
+          
+          <p><a href="https://github.com/nestortada/portafolio" rel="noopener noreferrer">Repository</a></p>
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Professional project|tech:Firebase|tech:Flask|tech:Gemini|tech:Server-Sent Events|tech:WhatsApp Cloud API" aria-labelledby="p-atenia-agente-de-ia-para-whatsapp">
+        <p class="eyebrow">Professional project</p>
+        <h3 id="p-atenia-agente-de-ia-para-whatsapp">AtenIA, AI agent for WhatsApp</h3>
+        <ul class=""><li>AI agent that answers WhatsApp inquiries based on documents and is managed from a web panel.</li></ul>
+        <details>
+          <summary>Show details</summary>
+          <h4>Contribution</h4><ul class=""><li>Project for the International Center of Foreign Languages and Cultures at Universidad de La Sabana. It builds on the public python-whatsapp-bot template by Dave Ebbelaar.</li><li>My contribution: I developed the Flask backend, the React admin panel and the WhatsApp, Gemini and Firebase integrations, along with automated tests, documentation and deployment configuration.</li></ul>
+          <h4>Results</h4><ul class=""><li>It was left production-ready. It was not used with real users.</li></ul>
+          <h4>Technologies</h4><ul class="tech"><li>Firebase</li><li>Flask</li><li>Gemini</li><li>Server-Sent Events</li><li>WhatsApp Cloud API</li></ul>
+          
+          
+          
+        </details>
+      </article>
+    </div>
+  </section>
+  <section id="experience" aria-labelledby="h-experience">
+    <h2 id="h-experience">Experience</h2>
+    <ul class=""><li>OSP Intern — Belcorp · August 2026 – present (expected end: February 2027)</li><li>Micro-intern, Language Center — Universidad de La Sabana · January 2026 – June 2026</li><li>Teaching Assistant, Stochastic Processes — Universidad de La Sabana · January 2025 – June 2025</li><li>Analyst, Sports Department (PAT) — Universidad de La Sabana · June 2024 – November 2026</li></ul>
+  </section>
+  <section id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contact</h2>
+    <ul><li><a href="https://www.linkedin.com/in/nestortada" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/nestortada" rel="noopener noreferrer">GitHub</a></li><li><a href="mailto:nestorandrestabaresdavid@gmail.com" rel="noopener noreferrer">Email</a>: nestorandrestabaresdavid@gmail.com</li></ul>
+  </section>
+</main>
+<footer class="foot"><p>Néstor Andrés Tabares David</p></footer>
+</body>
+</html>

@@ -1,1054 +1,168 @@
-<!DOCTYPE HTML>
-<html>
-
+<!DOCTYPE html>
+<html lang="es-CO" data-theme="light">
 <head>
-	<title>Nestor Andres Portafolio</title>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="assets/css/main.css" />
-	<link rel="stylesheet" href="assets/css/custom.css" />
-	<link rel="stylesheet" href="assets/css/dark-mode.css" />
-	<style>
-		/* Modal styles */
-		.modal {
-			display: none;
-			position: fixed;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			background: rgba(0, 0, 0, 0.8);
-			justify-content: center;
-			align-items: center;
-			z-index: 1000;
-			padding: 20px;
-			box-sizing: border-box;
-			backdrop-filter: blur(5px);
-		}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-		.modal.active {
-			display: flex;
-			animation: fadeIn 0.3s ease-out forwards;
-		}
-
-		@keyframes fadeIn {
-			from {
-				opacity: 0;
-			}
-
-			to {
-				opacity: 1;
-			}
-		}
-
-		.modal-content {
-			position: relative;
-			width: 85%;
-			height: 85%;
-			background: transparent;
-			border-radius: 10px;
-			overflow: hidden;
-			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-			transform: scale(0.95);
-			transition: transform 0.3s ease-out;
-		}
-
-		.modal.active .modal-content {
-			transform: scale(1);
-		}
-
-		.modal-content iframe {
-			width: 100%;
-			height: 100%;
-			border: none;
-			display: block;
-		}
-
-		.modal-close {
-			background: #e74c3c;
-			color: white;
-			border: 2px solid white;
-			border-radius: 50%;
-			width: 40px;
-			height: 40px;
-			font-size: 18px;
-			cursor: pointer;
-			position: absolute;
-			top: 15px;
-			right: 15px;
-			z-index: 1001;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-			transition: all 0.3s ease;
-		}
-
-		.modal-close:hover {
-			background: #c0392b;
-			transform: rotate(90deg);
-		}
-	</style>
+<title>Néstor Andrés Tabares David</title>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
-
-<body class="is-preload">
-
-	<!-- Wrapper -->
-	<div id="wrapper">
-
-		<!-- Header -->
-		<header id="header">
-			<h1><a href="index.html" data-i18n="header.mainTitle">Pagina principal</a></h1>
-			<nav class="links">
-				<ul>
-					<li><a href="Industrial.html" data-i18n="nav.industrial">Ingeniería Industrial</a></li>
-					<li><a href="Informatica.html" data-i18n="nav.informatics">Ingeniería Informatica</a></li>
-					<li><a href="Otros.html" data-i18n="nav.others">Otros Proyectos</a></li>
-					<li><a href="Certificados.html" data-i18n="nav.certificates">Certificados</a></li>
-				</ul>
-			</nav>
-			<nav class="main">
-				<ul>
-					<li class="search">
-						<a class="fa-search" href="#search" data-i18n="search.placeholder">Search</a>
-						<form id="search" method="get" action="#">
-							<input type="text" name="query" placeholder="Search" />
-						</form>
-					</li>
-					<li class="dark-mode-switch">
-						<button id="darkModeToggle" class="dark-mode-toggle" title="Cambiar a modo oscuro">
-							<i class="fas fa-moon"></i>
-						</button>
-					</li>
-					<li class="menu">
-						<a class="fa-bars" href="#menu">Menu</a>
-					</li>
-				</ul>
-			</nav>
-		</header>
-
-		<!-- Menu -->
-		<section id="menu">
-			<!-- Search -->
-			<section>
-				<form class="search" method="get" action="#">
-					<input type="text" name="query" placeholder="Search" />
-				</form>
-			</section>
-
-			<!-- Links -->
-			<section>
-				<ul class="links">
-					<li>
-						<a href="Industrial.html">
-							<h3 data-i18n="nav.industrial">Ingeniería Industrial</h3>
-							<p data-i18n="menu.industrial.desc">Encontraran todos los proyectos y trabajos hechos en
-								Ingeniería Industrial</p>
-						</a>
-					</li>
-					<li>
-						<a href="Informatica.html">
-							<h3 data-i18n="nav.informatics">Ingeniería Informatica</h3>
-							<p data-i18n="menu.informatics.desc">Encontraran todos los proyectos y trabajos hechos en
-								Ingeniería Informatica</p>
-						</a>
-					</li>
-					<li>
-						<a href="Otros.html">
-							<h3 data-i18n="nav.others">Otros Proyectos</h3>
-							<p data-i18n="menu.others.desc">Encontraran otros proyectos hechos por aparte de las
-								carreras</p>
-						</a>
-					</li>
-					<li>
-						<a href="Certificados.html" id="certificados-link">
-							<h3 data-i18n="nav.certificates">Certificados</h3>
-							<p data-i18n="menu.certificates.desc">Encontraran todos los certificados obtenidos</p>
-						</a>
-					</li>
-				</ul>
-			</section>
-		</section>
-
-		<!-- Main -->
-		<div id="main">
-			<article class="post project-card">
-				<header>
-					<div class="title">
-						<h2 data-i18n="project.planning.title"><a
-								href="https://github.com/nestortada/PaginaWebPlaneacion">
-								Pagina Web Planeacion</a></h2>
-						<div class="project-tags">
-							<span class="project-tag">HTML</span>
-							<span class="project-tag">CSS</span>
-							<span class="project-tag">JavaScript</span>
-							<span class="project-tag">Vercel</span>
-						</div>
-						<p data-i18n="project.planning.desc">Plataforma interactiva para la gestión de proyectos y
-							planeación estratégica.</p>
-					</div>
-					<div class="meta">
-						<time class="published" datetime="2025-03-08">Marzo 8, 2025</time>
-						<div class="author">
-							Nestor Tabares<br>
-							Catalina Andrea Castro<br>
-							Sofia Isabella Endara
-						</div>
-					</div>
-				</header>
-				<a href="https://github.com/nestortada/PaginaWebPlaneacion" class="image featured">
-					<img src="images/planeacion_web.png" alt="Pagina Web Planeacion" />
-					<div class="image-overlay">
-						<div class="overlay-content">Ver en GitHub</div>
-					</div>
-				</a>
-				<div class="project-description">
-					<p data-i18n="project.planning.details">Página web diseñada para facilitar la planeación y el
-						seguimiento de metas, utilizando
-						tecnologías modernas para ofrecer una experiencia fluida y visualmente atractiva.</p>
-					<h3 data-i18n="project.planning.features">Características principales:</h3>
-					<ul style="margin-bottom: 2em; list-style-type: disc; padding-left: 2em;">
-						<li data-i18n="project.planning.f1">Motor de Optimización Lineal: Implementación de modelos
-							matemáticos complejos mediante PuLP y SciPy para la minimización de costos operativos y
-							balanceo de inventarios.</li>
-						<li data-i18n="project.planning.f2">Simulación de Operaciones por Estaciones: Análisis dinámico
-							de flujo de procesos para identificar unidades producidas, niveles de utilización y tiempos
-							de espera (queuing theory).</li>
-						<li data-i18n="project.planning.f3">Arquitectura Backend de Alto Rendimiento: Desarrollo de una
-							API robusta con FastAPI para el procesamiento eficiente de parámetros de manufactura y
-							lógica de negocio.</li>
-						<li data-i18n="project.planning.f4">Visualización de Datos Estratégicos: Interfaz interactiva
-							para la edición de demanda y generación de dashboards con métricas clave de desempeño (KPIs)
-							y gráficos de análisis.</li>
-					</ul>
-				</div>
-				<footer>
-					<ul class="actions">
-						<li><a href="https://github.com/nestortada/PaginaWebPlaneacion" class="button large">Saber más
-								sobre este proyecto</a></li>
-						<li><a href="https://pagina-web-planeacion.vercel.app/" class="button large" target="_blank">Ver
-								aplicación</a></li>
-					</ul>
-				</footer>
-			</article>
-
-			<article class="post project-card">
-				<header>
-					<div class="title">
-						<h2 data-i18n="project.pos.title"><a
-								href="https://github.com/nestortada/Shopping-Application-Web/tree/main">
-								Aplicación Web para Puntos de Venta</a></h2>
-						<div class="project-tags">
-							<span class="project-tag">React.js</span>
-							<span class="project-tag">Node.js</span>
-							<span class="project-tag">MongoDB</span>
-							<span class="project-tag">Firebase</span>
-						</div>
-						<p data-i18n="project.pos.desc">Plataforma fullstack para gestionar inventarios y pedidos en
-							puntos de venta universitarios,
-							con React.js, Node.js, MongoDB, Tailwind CSS, Firebase y Socket.io.</p>
-					</div>
-					<div class="meta">
-						<time class="published" datetime="2024-11-21">Mayo 18, 2025</time>
-						<div class="author">
-							Nestor Tabares<br>
-							Juan Felipe Abella
-						</div>
-					</div>
-				</header>
-				<a href="https://github.com/nestortada/Shopping-Application-Web/tree/main" class="image featured">
-					<img src="images/DesarrolloWeb.jpeg" alt="Aplicación Web para Puntos de Venta" loading="lazy" />
-					<div class="image-overlay">
-						<div class="overlay-content">Ver en GitHub</div>
-					</div>
-				</a>
-				<div class="project-description">
-					<p data-i18n="project.pos.details">El proyecto tiene como objetivo mejorar la experiencia de compra
-						y la eficiencia
-						operativa en los puntos de venta de alimentos y bebidas de una universidad.
-						La solución permite a los usuarios consultar en tiempo real la disponibilidad de
-						productos, sus precios y tiempos de espera aproximados, eliminando las filas y
-						aumentando la satisfacción de los clientes.</p>
-
-					<h3 data-i18n="project.pos.features">Características principales:</h3>
-					<ul style="margin-bottom: 2em; list-style-type: disc; padding-left: 2em;">
-						<li data-i18n="project.pos.f1">Autenticación segura con JWT y cifrado de contraseñas con bcrypt
-						</li>
-						<li data-i18n="project.pos.f2">Arquitectura fullstack moderna con React.js and Node.js</li>
-						<li data-i18n="project.pos.f3">Diseño responsivo y accesible con Tailwind CSS</li>
-						<li data-i18n="project.pos.f4">Sincronización en tiempo real con Socket.io</li>
-						<li data-i18n="project.pos.f5">Sistema de notificaciones con Firebase</li>
-					</ul>
-				</div>
-				<footer>
-					<ul class="actions">
-						<li><a href="https://github.com/nestortada/Shopping-Application-Web/tree/main"
-								class="button large" data-i18n="project.btn.more">Saber más sobre este proyecto</a></li>
-						<li><a class="button large" id="verAplicacion" data-i18n="project.btn.view_app">Ver
-								aplicación</a></li>
-					</ul>
-				</footer>
-			</article>
-			<!-- Modal para la aplicación web -->
-			<div id="appModal" class="modal">
-				<div class="modal-content"
-					style="display: flex; flex-direction: row; width: 90%; height: 85%; max-width: 1100px; background: #ffffff; margin-top: 50px;">
-					<div class="credentials-section">
-						<h3 style="margin-bottom: 20px; text-align: center;">Credenciales de acceso</h3>
-						<div style="margin-bottom: 30px;">
-							<p style="margin-bottom: 10px;"><strong>Usuario POS:</strong></p>
-							<p style="margin-bottom: 5px;">Email: meson@sabanapos.edu.co</p>
-							<p>Contraseña: meson12345678</p>
-						</div>
-						<div>
-							<p style="margin-bottom: 10px;"><strong>Usuario Cliente:</strong></p>
-							<p style="margin-bottom: 5px;">Email: nestortada@unisabana.edu.co</p>
-							<p>Contraseña: 12345678</p>
-						</div>
-					</div>
-					<div class="app-iframe-section">
-						<button class="modal-close" id="closeAppModal"
-							style="position: absolute; top: 20px; right: 20px; z-index: 1001; color: white; background: #e74c3c; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; font-size: 20px; border: 2px solid white; box-shadow: 0 0 10px rgba(0,0,0,0.5);">X</button>
-						<div class="phone-container">
-							<!-- Pixel 7 Top Notch -->
-							<div class="phone-notch"></div>
-							<iframe src="https://shopping-application-web.vercel.app/"
-								style="width: 100%; height: 100%; border: none;"></iframe>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<!-- Modal para el video de simulación -->
-			<div id="videoSimulacionModal" class="modal">
-				<div class="modal-content" style="width: 80%; max-width: 800px; background: transparent;">
-					<button class="modal-close" id="closeVideoSimulacionModal"
-						style="position: absolute; top: 20px; right: 20px; z-index: 1001; color: white; background: #e74c3c; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; font-size: 20px; border: 2px solid white; box-shadow: 0 0 10px rgba(0,0,0,0.5);">X</button>
-					<video id="videoSimulacionPlayer" width="100%" height="auto" controls>
-						<source src="Documentos/Simulacion.mp4" type="video/mp4">
-					</video>
-				</div>
-			</div> <!-- Modal para el informe de simulación -->
-			<div id="informeSimulacionModal" class="modal">
-				<div class="modal-content" style="width: 90%; height: 90%; max-width: 1000px;">
-					<button class="modal-close" id="closeInformeSimulacionModal"
-						style="position: absolute; top: 20px; right: 20px; z-index: 1001; color: white; background: #e74c3c; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; font-size: 20px; border: 2px solid white; box-shadow: 0 0 10px rgba(0,0,0,0.5);">X</button>
-					<iframe src="Documentos/Simulacion.pdf#zoom=80"
-						style="width: 100%; height: 100%; border: none;"></iframe>
-				</div>
-			</div>
-			<!-- Post -->
-			<article class="post project-card">
-				<header>
-					<div class="title">
-						<h2 data-i18n="project.icecream.title"><a
-								href="https://github.com/nestortada/Simulacion/blob/main/(1843)%20Proyecto%203%20-%20Industriales_%26_Asociados/(1843)%20Proyecto%203%E2%80%93%20Industriales_%26_Asociados-ModeloSituaci%C3%B3nActualFindeSemana.doe">
-								Modelo de Simulación para Heladería</a></h2>
-						<div class="project-tags">
-							<span class="project-tag">Simulación</span>
-							<span class="project-tag">Arena</span>
-							<span class="project-tag">Análisis Estadístico</span>
-						</div>
-						<p data-i18n="project.icecream.desc">Proyecto de simulación de eventos discretos para una
-							heladería,
-							realizado en Arena con análisis estadístico, validación y
-							optimización de recursos.</p>
-					</div>
-					<div class="meta">
-						<time class="published" datetime="2024-11-21">Noviembre 21, 2024</time>
-						<div class="author">
-
-							Nestor Tabares<br>
-							Catalina Castro<br>
-							Sara Lopez<br>
-							Sebastián Rodríguez<br>
-							Nicolas Cáceres <br>
-							Mauricio Valderrama
-						</div>
-					</div>
-				</header>
-				<a href="https://github.com/nestortada/Simulacion/blob/main/(1843)%20Proyecto%203%20-%20Industriales_%26_Asociados/(1843)%20Proyecto%203%E2%80%93%20Industriales_%26_Asociados-ModeloSituaci%C3%B3nActualFindeSemana.doe"
-					class="image featured">
-					<img src="images/Heladeria.png" alt="Modelo de simulación de heladería" loading="lazy" />
-					<div class="image-overlay">
-						<div class="overlay-content">Ver en GitHub</div>
-					</div>
-				</a>
-				<div class="project-description">
-					<p data-i18n="project.icecream.details">Este proyecto tiene como objetivo analizar y
-						optimizar el funcionamiento de la heladería Crepes & Waffles ubicada en el centro
-						comercial Centro Chía, utilizando un modelo de simulación de eventos discretos.
-						A través de la metodología propuesta por Robinson y validaciones estadísticas
-						como ANOVA y Tukey HSD, se construyó un modelo conceptual y se implementó en Arena.</p>
-
-					<h3 data-i18n="project.icecream.features">Aspectos destacados:</h3>
-					<ul style="margin-bottom: 2em; list-style-type: disc; padding-left: 2em;">
-						<li data-i18n="project.icecream.f1">Análisis de colas, tiempos de espera y utilización de
-							recursos</li>
-						<li data-i18n="project.icecream.f2">Identificación de cuellos de botella</li>
-						<li data-i18n="project.icecream.f3">Propuestas de mejora en asignación de personal</li>
-						<li data-i18n="project.icecream.f4">Evaluación de políticas para mejorar la experiencia del
-							cliente</li>
-					</ul>
-				</div>
-				<footer>
-					<ul class="actions">
-						<li><a href="https://github.com/nestortada/Simulacion/blob/main/(1843)%20Proyecto%203%20-%20Industriales_%26_Asociados/(1843)%20Proyecto%203%E2%80%93%20Industriales_%26_Asociados-ModeloSituaci%C3%B3nActualFindeSemana.doe"
-								class="button large" data-i18n="project.btn.more">Saber más sobre este proyecto</a></li>
-						<li><a class="button large" id="verVideoSimulacion" data-i18n="project.btn.view_video">Ver
-								video</a></li>
-						<li><a class="button large" id="verInformeSimulacion" data-i18n="project.btn.view_report">Ver
-								informe</a></li>
-					</ul>
-				</footer>
-			</article> <!-- Post -->
-			<article class="post project-card">
-				<header>
-					<div class="title">
-						<h2 data-i18n="project.opt.title"><a
-								href="https://github.com/nestortada/Optimizacion_analitica/blob/main/Proyecto/Programacion/Optimizar.py">Optimización
-								de empresa</a></h2>
-						<div class="project-tags">
-							<span class="project-tag">Python</span>
-							<span class="project-tag">PuLP</span>
-							<span class="project-tag">Optimización</span>
-							<span class="project-tag">Análisis</span>
-						</div>
-						<p data-i18n="project.opt.desc">Implementa un modelo de optimización basado en la biblioteca
-							PuLP de Python para maximizar la
-							eficiencia en la fabricación y distribución de productos.</p>
-					</div>
-					<div class="meta">
-						<time class="published" datetime="2024-11-21">Noviembre 21, 2024</time>
-						<div class="author">
-							Nestor Tabares<br>
-							Catalina Castro<br>
-							Gabriella Espitia<br>
-							Juan Saldarriaga
-						</div>
-					</div>
-				</header>
-				<a href="https://github.com/nestortada/Optimizacion_analitica/blob/main/Proyecto/Programacion/Optimizar.py"
-					class="image featured">
-					<img src="images/optimizacion_analitica.jpg" alt="Optimización de empresa" loading="lazy" />
-					<div class="image-overlay">
-						<div class="overlay-content">Ver en GitHub</div>
-					</div>
-				</a>
-				<div class="project-description">
-					<p data-i18n="project.opt.details">El proyecto se centra en identificar y mejorar los procesos clave
-						de la empresa
-						con el objetivo de maximizar la eficiencia operativa, reducir costos y aumentar la
-						productividad. Mediante un análisis exhaustivo de
-						las operaciones internas, se detectaron oportunidades de mejora en áreas críticas.</p>
-
-					<h3 data-i18n="project.opt.features">Aspectos destacados:</h3>
-					<ul style="margin-bottom: 2em; list-style-type: disc; padding-left: 2em;">
-						<li data-i18n="project.opt.f1">Análisis de variables como costos de producción, almacenamiento y
-							transporte</li>
-						<li data-i18n="project.opt.f2">Desarrollo de un modelo de programación lineal para minimizar
-							costos</li>
-						<li data-i18n="project.opt.f3">Optimización del uso de recursos y cumplimiento de la demanda
-						</li>
-						<li data-i18n="project.opt.f4">Implementación de un sistema de toma de decisiones basado en
-							datos</li>
-					</ul>
-				</div>
-				<footer>
-					<ul class="actions">
-						<li><a href="https://github.com/nestortada/Optimizacion_analitica/blob/main/Proyecto/Programacion/Optimizar.py"
-								class="button large" data-i18n="project.btn.more">Saber más sobre este proyecto</a></li>
-					</ul>
-				</footer>
-			</article>
-		</div>
-
-		<!-- Modal -->
-		<div id="pdfModal" class="modal">
-			<div class="modal-content">
-				<button class="modal-close" id="closeModal">Cerrar PDF</button>
-				<iframe src="Documentos/Caso_Estudio_Procesos_Estocásticos___Parte_2.pdf#view=FitH&zoom=65"
-					style="width: 100%; height: 100%; border: none;"></iframe>
-			</div>
-		</div>
-
-		<!-- Sidebar -->
-		<section id="sidebar">
-			<section id="intro">
-				<a class="logo"><img src="images/mi_persona.jpeg" alt="" /></a>
-				<header>
-					<h2>Portafolio</h2>
-					<p>Nestor Andres Tabares David</p>
-				</header>
-			</section>
-			<section class="blurb">
-				<h2 data-i18n="bio.title">Estrategia y Tecnología</h2>
-				<div class="bio-content">
-					<div class="bio-intro">
-						<p data-i18n="bio.intro"><strong>Néstor Andrés Tabares David</strong> - Consultor de procesos y
-							desarrollador de soluciones de alto impacto. Estudiante de 8vo semestre de doble titulación
-							en <strong>Ingeniería Industrial e Informática</strong> en la Universidad de La Sabana.
-							Especializado en el diseño de arquitecturas de datos y optimización de sistemas complejos
-							mediante tecnología de vanguardia.</p>
-					</div>
-
-					<div class="bio-skills">
-						<h3 data-i18n="skills.title">Stack Técnico de Alto Impacto</h3>
-						<ul class="skill-list">
-							<li><span class="skill-tag" data-i18n="skills.programming">Programación & Backend</span>
-								Python, Java, SQL, Git, Node.js</li>
-							<li><span class="skill-tag" data-i18n="skills.web">Frontend & Frameworks</span> React,
-								HTML5, JavaScript, CSS3</li>
-							<li><span class="skill-tag" data-i18n="skills.data">Data Science & Analytics</span> RStudio,
-								Excel (VBA), Minitab, Arena Simulation</li>
-							<li><span class="skill-tag" data-i18n="skills.design">Diseño de Ingeniería</span> CAD,
-								Inventor</li>
-							<li><span class="skill-tag" data-i18n="skills.languages">Idiomas</span> Inglés (Fluido),
-								Español (Nativo)</li>
-						</ul>
-					</div>
-
-					<div class="bio-experience">
-						<h3 data-i18n="experience.title">Trayectoria de Excelencia</h3>
-						<p data-i18n="experience.text">
-							Reconocido con la <strong>Mención de Honor 2025-1</strong> por desempeño académico
-							sobresaliente y espíritu universitario en Ingeniería Industrial. Ganador del
-							<strong>Challenge Camp 2024 (Alianza Team)</strong> tras diseñar una red logística dinámica
-							optimizada. Como <strong>Líder y Tallerista en el CREA</strong>, traduzco modelos complejos
-							en soluciones prácticas, mientras que en el <strong>PAT</strong>, automatizo flujos
-							operativos y arquitecto bases de datos dinámicas para la gestión institucional.
-						</p>
-					</div>
-
-					<div class="bio-strengths">
-						<h3 data-i18n="strengths.title">Propuesta de Valor</h3>
-						<div class="strengths-container">
-							<div class="strength-item">
-								<span class="strength-icon">🚀</span>
-								<span class="strength-text" data-i18n="strength.leadership">Liderazgo Estratégico</span>
-							</div>
-							<div class="strength-item">
-								<span class="strength-icon">📊</span>
-								<span class="strength-text" data-i18n="strength.analytical">Arquitectura
-									Analítica</span>
-							</div>
-							<div class="strength-item">
-								<span class="strength-icon">🛠️</span>
-								<span class="strength-text" data-i18n="strength.results">Optimización de Procesos</span>
-							</div>
-							<div class="strength-item">
-								<span class="strength-icon">💡</span>
-								<span class="strength-text" data-i18n="strength.problem_solving">Resolución de Problemas
-									Complejos</span>
-							</div>
-						</div>
-						<div class="bio-additional-info">
-							<p>Enfocado en la intersección entre la eficiencia industrial y la escalabilidad del
-								software, transformando datos e infraestructura en ventajas competitivas reales.</p>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<section>
-				<div class="mini-posts">
-					<!-- Mini Post -->
-					<article class="mini-post">
-						<header>
-							<h3><a
-									href="https://github.com/nestortada/Analitica-de-datos/blob/main/ProyectoTercerCorte.ipynb">Proyecto
-									de Analitica</a></h3>
-							<time class="published" datetime="2024-05-22">Mayo 22, 2024</time>
-						</header>
-						<a href="https://github.com/nestortada/Analitica-de-datos/blob/main/ProyectoTercerCorte.ipynb"
-							class="image"><img src="images/analitica.jpg" alt="" loading="lazy" /></a>
-					</article>
-
-					<!-- Mini Post -->
-					<article class="mini-post">
-						<header>
-							<h3><a
-									href="https://github.com/nestortada/programaci-n_orientada_objetos/blob/main/JavaFXApp/src/main/java/org/example/proyecto/HelloApplication.java">Gestion
-									de earolineas</a></h3>
-							<time class="published" datetime="2024-05-14">Mayo 24, 2024</time>
-						</header>
-						<a href="https://github.com/nestortada/programaci-n_orientada_objetos/blob/main/JavaFXApp/src/main/java/org/example/proyecto/HelloApplication.java"
-							class="image"><img src="images/database.png" alt="" loading="lazy" /></a>
-					</article>
-
-					<article class="mini-post">
-						<header>
-							<h3><a
-									href="https://github.com/nestortada/Ingenieria_metodos/blob/main/Analisis_productividad/Analisis%20de%20productividad.pdf">Analisis
-									de Productividad</a></h3>
-							<time class="published" datetime="2023-02-18">Febrero 18, 2023</time>
-						</header>
-						<a href="https://github.com/nestortada/Ingenieria_metodos/blob/main/Analisis_productividad/Analisis%20de%20productividad.pdf"
-							class="image"><img src="images/productividad.png" alt="" loading="lazy" /></a>
-						<a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fnestortada%2FIngenieria_metodos%2Frefs%2Fheads%2Fmain%2FAnalisis_productividad%2FAnalisis_de_productividad.xlsx&wdOrigin=BROWSELINK"
-							class="button large">Abrir Excel</a>
-					</article>
-
-
-					<!-- Mini Post -->
-					<article class="mini-post">
-						<header>
-							<h3><a
-									href="https://github.com/nestortada/Probabilidad-y-estadistica/blob/main/Probabilidad%20y%20estadistica%202%20R/proyecto%20dos%20muestras%20hipotesis.R">insuficiencia
-									cardíaca</a></h3>
-							<time class="published" datetime="2023-11-25">Noviembre 25, 2023</time>
-						</header>
-						<a href="https://github.com/nestortada/Probabilidad-y-estadistica/blob/main/Probabilidad%20y%20estadistica%202%20R/proyecto%20dos%20muestras%20hipotesis.R"
-							class="image"><img src="images/carozon.jpg" alt="" loading="lazy" /></a>
-					</article>
-				</div>
-			</section>
-
-
-			<!-- Posts List -->
-			<section>
-				<ul class="posts">
-					<li>
-						<article>
-							<header>
-								<h3><a
-										href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fnestortada%2FIngenieria_economica%2Frefs%2Fheads%2Fmain%2FHoja%2520de%2520formulas.xlsx&wdOrigin=BROWSELINK">Tablas
-										Economicas</a></h3>
-								<time class="published" datetime="2024-12-18">Diciembre 18, 2024</time>
-							</header>
-							<a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fnestortada%2FIngenieria_economica%2Frefs%2Fheads%2Fmain%2FHoja%2520de%2520formulas.xlsx&wdOrigin=BROWSELINK"
-								class="image"><img src="images\tablas.jpg" alt="" /></a>
-						</article>
-					</li>
-					<li>
-						<article>
-							<header>
-								<h3><a
-										href="https://github.com/nestortada/Optimizacion_analitica/blob/main/Final%20ejer.gms">Producción
-										de medicamento</a></h3>
-								<time class="published" datetime="2024-05-19">Mayo 19, 2024</time>
-							</header>
-							<a href="https://github.com/nestortada/Optimizacion_analitica/blob/main/Final%20ejer.gms"
-								class="image"><img src="images\Medicamentos.jpg" alt="" /></a>
-						</article>
-					</li>
-					<li>
-						<article>
-							<header>
-								<h3><a
-										href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fnestortada%2FContabilidad%2Frefs%2Fheads%2Fmain%2FPunto%2520pola.xlsx&wdOrigin=BROWSELINK">Tablas
-										contables</a></h3>
-								<time class="published" datetime="2024-10-30">October 30, 2024</time>
-							</header>
-							<a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fnestortada%2FContabilidad%2Frefs%2Fheads%2Fmain%2FPunto%2520pola.xlsx&wdOrigin=BROWSELINK"
-								class="image"><img src="images\contabilidad.jpg" alt="" /></a>
-						</article>
-					</li>
-					<li>
-						<article>
-							<header>
-								<h3><a
-										href="https://github.com/nestortada/Control_Estadistico_calidad/blob/main/R%26R%20actualizado.mpx">Lanzamiento
-										de helicopteros</a></h3>
-								<time class="published" datetime="2015-10-08">October 8, 2015</time>
-							</header>
-							<a href="https://github.com/nestortada/Control_Estadistico_calidad/blob/main/R%26R%20actualizado.mpx"
-								class="image"><img src="images\papel.jpg" alt="" /></a>
-						</article>
-					</li>
-					<li>
-						<article>
-							<header>
-								<h3><a
-										href="https://github.com/nestortada/CAD/blob/master/Sistema%20de%20Riego/Proyecto%20final.iam">Diseño
-										de Sistema de Riego</a></h3>
-								<time class="published" datetime="2024-11-14">Noviembre 14, 2024</time>
-								<button class="button" onclick="playVideo()">Video</button>
-								<button id="openModal1" class="button">Vista</button>
-
-							</header>
-							<a href="https://github.com/nestortada/CAD/blob/master/Sistema%20de%20Riego/Proyecto%20final.iam"
-								class="image"><img src="images\Sistema de riego.jpg" /></a>
-						</article>
-					</li>
-				</ul>
-			</section>
-
-			<div id="videoModal"
-				style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background: transparent; padding:20px; z-index:1000; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.5);">
-				<video id="videoPlayer" width="640" height="300" controls>
-					<source src="Documentos\Video_Riego.mp4" type="video/mp4">
-				</video>
-				<button onclick="closeVideo()">Cerrar</button>
-			</div>
-			<div id="overlay"
-				style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999;"
-				onclick="closeVideo()"></div>
-			<div id="pdfModal1" class="modal">
-				<div class="modal-content">
-					<button class="modal-close" id="closeModal1">Cerrar PDF</button>
-					<iframe src="Documentos/Vista_proyecto_final.pdf#view=FitH&zoom=65"
-						style="width: 100%; height: 100%; border: none;"></iframe>
-				</div>
-			</div>
-
-			<section id="footer">
-				<ul class="icons">
-					<li><a href="mailto:nestorandrestabaresdavid@gmail.com" class="icon solid fa-envelope"><span
-								class="label">Email</span></a></li>
-					<li><a href="https://www.linkedin.com/in/nestor-andres-tabares-david-9475252a5/"
-							class="icon brands alt fa-linkedin"><span class="label">Linkedin</span></a></li>
-					<li><a href="https://github.com/nestortada" class="icon brands alt fa-github"><span
-								class="label">Github</span></a></li>
-					<li><a href="https://wa.me/qr/O6GWSMG42CZOJ1" class="icon brands alt fa-whatsapp"><span
-								class="label">WhatsApp</span></a></li>
-				</ul>
-				<p class="copyright" data-i18n="footer.copyright">&copy; Untitled. Design: <a
-						href="http://html5up.net">HTML5 UP</a>. Images: <a href="http://unsplash.com">Unsplash</a>.</p>
-			</section>
-
-		</section>
-
-	</div>
-
-	<script>
-		function playVideo() {
-			document.getElementById("videoModal").style.display = "block";
-			document.getElementById("overlay").style.display = "block";
-			const videoPlayer = document.getElementById("videoPlayer");
-			videoPlayer.play();
-		}
-
-		function closeVideo() {
-			document.getElementById("videoModal").style.display = "none";
-			document.getElementById("overlay").style.display = "none";
-			const videoPlayer = document.getElementById("videoPlayer");
-			videoPlayer.pause();
-			videoPlayer.currentTime = 0;
-		}
-	</script>
-	<!-- Scripts -->
-	<script src="assets/js/jquery.min.js"></script>
-	<script src="assets/js/browser.min.js"></script>
-	<script src="assets/js/breakpoints.min.js"></script>
-	<script src="assets/js/util.js"></script>
-	<script src="assets/js/main.js"></script>
-	<script src="assets/js/custom.js"></script>
-	<!-- Enhanced Search Functionality -->
-	<script>
-		// Search keywords mapping to GitHub links
-		const searchKeywords = {
-			"portafolio": "https://github.com/nestortada/portafolio",
-			"machine learning": "https://github.com/nestortada/MACHINE-LEARNING-Clase",
-			"etl": "https://github.com/nestortada/ETL",
-			"desarrollo web": "https://github.com/nestortada/DesarrolloWeb",
-			"simulación": "https://github.com/nestortada/Simulacion",
-			"simulacion": "https://github.com/nestortada/Simulacion",
-			"aplicación web": "https://github.com/nestortada/Shopping-Application-Web",
-			"aplicacion web": "https://github.com/nestortada/Shopping-Application-Web",
-			"diseño de producto": "https://github.com/nestortada/dise-o",
-			"diseno de producto": "https://github.com/nestortada/dise-o",
-			"análisis de trabajo": "https://github.com/nestortada/Analisis_Trabajo",
-			"analisis de trabajo": "https://github.com/nestortada/Analisis_Trabajo",
-			"cad": "https://github.com/nestortada/CAD",
-			"ingeniería de métodos": "https://github.com/nestortada/Ingenieria_metodos",
-			"ingenieria de metodos": "https://github.com/nestortada/Ingenieria_metodos",
-			"control estadístico de calidad": "https://github.com/nestortada/Control_Estadistico_calidad",
-			"control estadistico de calidad": "https://github.com/nestortada/Control_Estadistico_calidad",
-			"contabilidad": "https://github.com/nestortada/Contabilidad",
-			"ingeniería económica": "https://github.com/nestortada/Ingenieria_economica",
-			"ingenieria economica": "https://github.com/nestortada/Ingenieria_economica",
-			"programación orientada a objetos": "https://github.com/nestortada/programaci-n_orientada_objetos",
-			"programacion orientada a objetos": "https://github.com/nestortada/programaci-n_orientada_objetos",
-			"procesos estocásticos": "https://github.com/nestortada/Procesos_estocasticos",
-			"procesos estocasticos": "https://github.com/nestortada/Procesos_estocasticos",
-			"programación avanzada": "https://github.com/nestortada/Programaci-n-Avanzada",
-			"programacion avanzada": "https://github.com/nestortada/Programaci-n-Avanzada",
-			"optimización": "https://github.com/nestortada/Optimizacion_analitica",
-			"optimizacion": "https://github.com/nestortada/Optimizacion_analitica",
-			"introducción a la programación": "https://github.com/nestortada/Introduccion-a-la-programacion",
-			"introduccion a la programacion": "https://github.com/nestortada/Introduccion-a-la-programacion",
-			"base de datos": "https://github.com/nestortada/Base-De-Datos",
-			"analítica de datos": "https://github.com/nestortada/Analitica-de-datos",
-			"analitica de datos": "https://github.com/nestortada/Analitica-de-datos"
-		};
-
-		// Function to get search suggestions
-		function getSearchSuggestions(query) {
-			if (!query || query.trim() === '') {
-				return [];
-			}
-
-			const searchTerm = query.toLowerCase().trim();
-			const matches = Object.keys(searchKeywords).filter(key =>
-				key.includes(searchTerm) || searchTerm.includes(key)
-			);
-
-			// Sort by relevance (exact matches first, then by length)
-			matches.sort((a, b) => {
-				if (a === searchTerm) return -1;
-				if (b === searchTerm) return 1;
-				if (a.startsWith(searchTerm)) return -1;
-				if (b.startsWith(searchTerm)) return 1;
-				return a.length - b.length;
-			});
-
-			return matches.slice(0, 3); // Return top 3 matches
-		}
-
-		// Function to create suggestions dropdown
-		function createSuggestionDropdown(input, suggestions) {
-			// Remove existing dropdown
-			const existingDropdown = document.querySelector('.search-suggestions');
-			if (existingDropdown) {
-				existingDropdown.remove();
-			}
-
-			if (suggestions.length === 0) {
-				return;
-			}
-
-			const dropdown = document.createElement('div');
-			dropdown.className = 'search-suggestions';
-			dropdown.style.cssText = `
-					position: absolute;
-					background: white;
-					border: 1px solid #ddd;
-					border-radius: 4px;
-					box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-					z-index: 1000;
-					max-width: 300px;
-					margin-top: 2px;
-					color: #333;
-				`;
-
-			suggestions.forEach((suggestion, index) => {
-				const item = document.createElement('div');
-				item.className = 'suggestion-item';
-				item.textContent = suggestion;
-				item.style.cssText = `
-						padding: 8px 12px;
-						cursor: pointer;
-						border-bottom: ${index < suggestions.length - 1 ? '1px solid #eee' : 'none'};
-						font-size: 14px;
-						transition: background-color 0.2s;
-					`;
-
-				item.addEventListener('mouseenter', () => {
-					item.style.backgroundColor = '#f5f5f5';
-				});
-
-				item.addEventListener('mouseleave', () => {
-					item.style.backgroundColor = 'white';
-				});
-
-				item.addEventListener('click', () => {
-					input.value = suggestion;
-					performSearch(suggestion);
-					dropdown.remove();
-				});
-
-				dropdown.appendChild(item);
-			});
-
-			// Position dropdown
-			const inputRect = input.getBoundingClientRect();
-			dropdown.style.left = inputRect.left + 'px';
-			dropdown.style.top = (inputRect.bottom + window.scrollY) + 'px';
-			dropdown.style.width = inputRect.width + 'px';
-
-			document.body.appendChild(dropdown);
-
-			// Close dropdown when clicking outside
-			const closeDropdown = (e) => {
-				if (!dropdown.contains(e.target) && e.target !== input) {
-					dropdown.remove();
-					document.removeEventListener('click', closeDropdown);
-				}
-			};
-			document.addEventListener('click', closeDropdown);
-		}
-
-		// Function to perform search
-		function performSearch(query) {
-			if (!query || query.trim() === '') {
-				return; // No alert, just return
-			}
-
-			const searchTerm = query.toLowerCase().trim();
-
-			// Check for exact match
-			if (searchKeywords[searchTerm]) {
-				window.open(searchKeywords[searchTerm], '_blank');
-				return;
-			}
-
-			// Check for partial matches
-			const partialMatches = Object.keys(searchKeywords).filter(key =>
-				key.includes(searchTerm) || searchTerm.includes(key)
-			);
-
-			if (partialMatches.length >= 1) {
-				// Open the first match
-				window.open(searchKeywords[partialMatches[0]], '_blank');
-				return;
-			}
-
-			// No matches found - do nothing (no alert)
-		}			// Initialize search functionality when DOM is loaded
-		document.addEventListener('DOMContentLoaded', function () {
-			// Handle main header search
-			const headerSearchForm = document.querySelector('nav.main form#search');
-			const headerSearchInput = document.querySelector('nav.main form#search input[name="query"]');
-
-			if (headerSearchForm && headerSearchInput) {
-				// Handle input changes for suggestions
-				headerSearchInput.addEventListener('input', function () {
-					const suggestions = getSearchSuggestions(this.value);
-					createSuggestionDropdown(this, suggestions);
-				});
-
-				headerSearchForm.addEventListener('submit', function (e) {
-					e.preventDefault();
-					performSearch(headerSearchInput.value);
-					// Remove suggestions dropdown
-					const dropdown = document.querySelector('.search-suggestions');
-					if (dropdown) dropdown.remove();
-				});
-
-				headerSearchInput.addEventListener('keypress', function (e) {
-					if (e.key === 'Enter') {
-						e.preventDefault();
-						performSearch(this.value);
-						// Remove suggestions dropdown
-						const dropdown = document.querySelector('.search-suggestions');
-						if (dropdown) dropdown.remove();
-					}
-				});
-
-				// Clear suggestions when input loses focus (with delay for clicks)
-				headerSearchInput.addEventListener('blur', function () {
-					setTimeout(() => {
-						const dropdown = document.querySelector('.search-suggestions');
-						if (dropdown) dropdown.remove();
-					}, 200);
-				});
-			}
-
-			// Handle menu search
-			const menuSearchForm = document.querySelector('#menu form.search');
-			const menuSearchInput = document.querySelector('#menu form.search input[name="query"]');
-
-			if (menuSearchForm && menuSearchInput) {
-				// Handle input changes for suggestions
-				menuSearchInput.addEventListener('input', function () {
-					const suggestions = getSearchSuggestions(this.value);
-					createSuggestionDropdown(this, suggestions);
-				});
-
-				menuSearchForm.addEventListener('submit', function (e) {
-					e.preventDefault();
-					performSearch(menuSearchInput.value);
-					// Remove suggestions dropdown
-					const dropdown = document.querySelector('.search-suggestions');
-					if (dropdown) dropdown.remove();
-				});
-
-				menuSearchInput.addEventListener('keypress', function (e) {
-					if (e.key === 'Enter') {
-						e.preventDefault();
-						performSearch(this.value);
-						// Remove suggestions dropdown
-						const dropdown = document.querySelector('.search-suggestions');
-						if (dropdown) dropdown.remove();
-					}
-				});
-
-				// Clear suggestions when input loses focus (with delay for clicks)
-				menuSearchInput.addEventListener('blur', function () {
-					setTimeout(() => {
-						const dropdown = document.querySelector('.search-suggestions');
-						if (dropdown) dropdown.remove();
-					}, 200);
-				});
-			}
-
-			// El comportamiento del icono de búsqueda lo maneja el CSS/JS original
-			// Solo interceptamos el envío del formulario, no el clic del icono
-		});
-	</script>
-
-	<script>
-		// Seleccionar elementos
-		const openModal = document.getElementById('openModal');
-		const closeModal = document.getElementById('closeModal');
-		const pdfModal = document.getElementById('pdfModal');
-
-		// Abrir el modal
-		openModal.addEventListener('click', () => {
-			pdfModal.classList.add('active');
-		});
-
-		// Cerrar el modal
-		closeModal.addEventListener('click', () => {
-			pdfModal.classList.remove('active');
-		});
-	</script>
-
-	<script>
-		// Modal para la aplicación web
-		const verAplicacion = document.getElementById('verAplicacion');
-		const closeAppModal = document.getElementById('closeAppModal');
-		const appModal = document.getElementById('appModal');
-
-		// Abrir el modal de la aplicación
-		verAplicacion.addEventListener('click', () => {
-			appModal.classList.add('active');
-		});			// Cerrar el modal de la aplicación
-		closeAppModal.addEventListener('click', () => {
-			appModal.classList.remove('active');
-		});
-	</script>
-
-	<script>
-		// Modal para el video de simulación
-		const verVideoSimulacion = document.getElementById('verVideoSimulacion');
-		const closeVideoSimulacionModal = document.getElementById('closeVideoSimulacionModal');
-		const videoSimulacionModal = document.getElementById('videoSimulacionModal');
-		const videoSimulacionPlayer = document.getElementById('videoSimulacionPlayer');
-
-		// Abrir el modal del video
-		verVideoSimulacion.addEventListener('click', () => {
-			videoSimulacionModal.classList.add('active');
-		});
-
-		// Cerrar el modal del video
-		closeVideoSimulacionModal.addEventListener('click', () => {
-			videoSimulacionModal.classList.remove('active');
-			videoSimulacionPlayer.pause();
-			videoSimulacionPlayer.currentTime = 0;
-		});
-
-		// Modal para el informe de simulación
-		const verInformeSimulacion = document.getElementById('verInformeSimulacion');
-		const closeInformeSimulacionModal = document.getElementById('closeInformeSimulacionModal');
-		const informeSimulacionModal = document.getElementById('informeSimulacionModal');
-
-		// Abrir el modal del informe
-		verInformeSimulacion.addEventListener('click', () => {
-			informeSimulacionModal.classList.add('active');
-		});
-
-		// Cerrar el modal del informe
-		closeInformeSimulacionModal.addEventListener('click', () => {
-			informeSimulacionModal.classList.remove('active');
-		});
-	</script>
-	<!-- Three.js Background Animation -->
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-	<script src="assets/js/language_data.js"></script>
-	<script src="assets/js/accessibility.js"></script>
-	<script src="assets/js/background-3d.js"></script>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top">
+  <nav aria-label="Portafolio profesional">
+    <ul>
+      <li><a href="#home">Inicio</a></li>
+      <li><a href="#about">Perfil</a></li>
+      <li><a href="#projects">Proyectos</a></li>
+      <li><a href="#experience">Experiencia</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="tools">
+    <a href="en/index.html" hreflang="en">English</a>
+    <button type="button" class="theme" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema claro u oscuro">◐</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section id="home" class="hero" aria-labelledby="h-home">
+    <h1 id="h-home">Néstor Andrés Tabares David</h1>
+    <p class="lead">Portafolio profesional</p>
+  </section>
+  <section id="about" aria-labelledby="h-about">
+    <h2 id="h-about">Perfil</h2>
+    <p>Estudio Ingeniería Industrial en la Universidad de La Sabana, con grado previsto en marzo de 2027. Me enfoco en inteligencia artificial aplicada, automatización de procesos y análisis de datos.</p>
+  </section>
+  <section id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Proyectos</h2>
+    <div class="filters" role="group" aria-label="Filtrar proyectos" hidden><button type="button" class="chip" aria-pressed="true" data-filter="*">Todos</button><button type="button" class="chip" aria-pressed="false" data-filter="cat:Proyecto académico">Proyecto académico</button><button type="button" class="chip" aria-pressed="false" data-filter="cat:Proyecto personal">Proyecto personal</button><button type="button" class="chip" aria-pressed="false" data-filter="cat:Proyecto profesional">Proyecto profesional</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:FastAPI">FastAPI</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Docker">Docker</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Gemini">Gemini</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Matplotlib">Matplotlib</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:openpyxl">openpyxl</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:React">React</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Docker Compose">Docker Compose</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:HTTPX">HTTPX</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:NumPy">NumPy</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:pandas">pandas</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:pytest">pytest</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Render">Render</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:SQLite">SQLite</button><button type="button" class="chip" aria-pressed="false" data-filter="tech:Uvicorn">Uvicorn</button></div>
+    
+    <div class="grid">
+      <article class="card" data-tags="cat:Proyecto personal|tech:Gemini|tech:Jest|tech:React|tech:React Native|tech:SQLite|tech:TypeScript" aria-labelledby="p-smartfin">
+        <p class="eyebrow">Proyecto personal</p>
+        <h3 id="p-smartfin">SmartFin</h3>
+        <ul class=""><li>SmartFin — Aplicación React Native con SQLite, dashboard, movimientos, conciliación, tarjetas, gastos compartidos, suscripciones y asistente Gemini con confirmación.</li></ul>
+        <details>
+          <summary>Ver detalle</summary>
+          <h4>Contribución</h4><ul class=""><li>Mi aporte: Incorporación de persistencia SQLite, ajustes y respaldo Android.</li><li>Mi aporte: Implementación de integridad de escrituras y auditoría con SQLite.</li><li>Mi aporte: Implementación de suscripciones con persistencia, asistente y recordatorios nativos.</li></ul>
+          <h4>Resultados</h4><ul class=""><li>El código y los reportes respaldan integridad transaccional, automatización con revisión humana y una mejora experimental de consultas. El benchmark corresponde a un fixture y entorno específicos, con resultados adicionales y limitaciones para Android y otras consultas.</li><li>Mediana inicial de primera página: 13290 ms (Fixture sintético legacyTied newest de 100.000 movimientos, Node, versión 5E.1) — entorno sintético, no producción</li><li>Mediana optimizada de primera página: 152 ms (Mismo fixture, Node, versión 5E.2) — entorno sintético, no producción</li></ul>
+          <h4>Tecnologías</h4><ul class="tech"><li>Gemini</li><li>Jest</li><li>React</li><li>React Native</li><li>SQLite</li><li>TypeScript</li></ul>
+          <figure class="diagram"><img src="assets/diagrams/smartfin-es-CO.svg" alt="Reconstrucción inferida del repositorio: SmartFin" loading="lazy" width="900" height="490"><figcaption>Reconstrucción inferida del repositorio</figcaption></figure>
+          <h4>Límites</h4><ul class=""><li>Las métricas proceden de entornos sintéticos o simulados.</li></ul>
+          <p><a href="https://github.com/nestortada/SmartFin" rel="noopener noreferrer">Repositorio</a></p>
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Proyecto académico|tech:Docker|tech:FastAPI|tech:Grad-CAM|tech:Matplotlib|tech:openpyxl|tech:PyTorch|tech:React|tech:Render|tech:scikit-learn|tech:Uvicorn" aria-labelledby="p-glaucoai">
+        <p class="eyebrow">Proyecto académico</p>
+        <h3 id="p-glaucoai">GlaucoAI</h3>
+        <ul class=""><li>GlaucoAI — Pipeline de preparación de PAPILA, entrenamiento y comparación de CNN, API de inferencia y frontend educativo con Grad-CAM.</li></ul>
+        <details>
+          <summary>Ver detalle</summary>
+          <h4>Contribución</h4><ul class=""><li>Demo académica en equipo con Ivanna Alejandra Navas Barreto, Nicolás Alonso y Sofia Isabella Endara. No es una herramienta de diagnóstico.</li><li>Mi aporte: Preparación reproducible de particiones PAPILA por paciente y su prueba.</li><li>Mi aporte: Integración de ResNet18 y Grad-CAM en una demo con API y frontend.</li><li>Mi aporte: PR integrado de ResNet34 con cambios en entrenamiento/evaluación y en la demo.</li></ul>
+          
+          <h4>Tecnologías</h4><ul class="tech"><li>Docker</li><li>FastAPI</li><li>Grad-CAM</li><li>Matplotlib</li><li>openpyxl</li><li>PyTorch</li><li>React</li><li>Render</li><li>scikit-learn</li><li>Uvicorn</li></ul>
+          <figure class="diagram"><img src="assets/diagrams/glaucoai-es-CO.svg" alt="Reconstrucción inferida del repositorio: GlaucoAI" loading="lazy" width="900" height="770"><figcaption>Reconstrucción inferida del repositorio</figcaption></figure>
+          
+          <p><a href="https://github.com/AlejandraIvn/DeepLearning" rel="noopener noreferrer">Repositorio</a></p>
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Proyecto académico|tech:Docker|tech:Docker Compose|tech:FastAPI|tech:Gemini|tech:HTTPX|tech:Matplotlib|tech:NumPy|tech:openpyxl|tech:pandas|tech:pytest" aria-labelledby="p-suite-de-analisis-comercial">
+        <p class="eyebrow">Proyecto académico</p>
+        <h3 id="p-suite-de-analisis-comercial">Suite de análisis comercial</h3>
+        <ul class=""><li>Aplicación web para analizar productos, comparar referentes comerciales y evaluar oportunidades B2B con fuentes citadas.</li></ul>
+        <details>
+          <summary>Ver detalle</summary>
+          <h4>Contribución</h4><ul class=""><li>Reto académico realizado en equipo.</li><li>Mi aporte: Desarrollé la aplicación, con tablero de producto, módulo de comparación con recomendaciones y flujo B2B con reglas de puntaje y reporte en Word.</li></ul>
+          
+          <h4>Tecnologías</h4><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>FastAPI</li><li>Gemini</li><li>HTTPX</li><li>Matplotlib</li><li>NumPy</li><li>openpyxl</li><li>pandas</li><li>pytest</li></ul>
+          
+          
+          
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Proyecto académico|tech:FastAPI|tech:Jinja2|tech:Matplotlib|tech:NumPy|tech:pandas|tech:PuLP|tech:SciPy|tech:Uvicorn|tech:Vercel" aria-labelledby="p-planeacion-de-produccion-y-simulacion">
+        <p class="eyebrow">Proyecto académico</p>
+        <h3 id="p-planeacion-de-produccion-y-simulacion">Planeación de Producción y Simulación</h3>
+        <ul class=""><li>Planeación de Producción y Simulación — Aplicación web para editar o cargar demanda desde Excel, calcular el plan agregado y desagregado, simular estaciones y exportar resultados.</li></ul>
+        <details>
+          <summary>Ver detalle</summary>
+          <h4>Contribución</h4><ul class=""><li>Proyecto académico en equipo. Aquí se muestran solo mis aportes.</li><li>Mi aporte: Incorporación de Excel y parámetros de modelado en motor, API e interfaz.</li><li>Mi aporte: Cambios en recomendaciones del análisis y su presentación web.</li></ul>
+          
+          <h4>Tecnologías</h4><ul class="tech"><li>FastAPI</li><li>Jinja2</li><li>Matplotlib</li><li>NumPy</li><li>pandas</li><li>PuLP</li><li>SciPy</li><li>Uvicorn</li><li>Vercel</li></ul>
+          <figure class="diagram"><img src="assets/diagrams/planeacion-de-produccion-y-simulacion-es-CO.svg" alt="Reconstrucción inferida del repositorio: Planeación de Producción y Simulación" loading="lazy" width="900" height="280"><figcaption>Reconstrucción inferida del repositorio</figcaption></figure>
+          
+          <p><a href="https://github.com/nestortada/PaginaWebPlaneacion" rel="noopener noreferrer">Repositorio</a></p>
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Proyecto personal" aria-labelledby="p-supplierintel">
+        <p class="eyebrow">Proyecto personal</p>
+        <h3 id="p-supplierintel">SupplierIntel</h3>
+        <ul class=""><li>SupplierIntel — Aplicación para importar catálogos, enriquecer datos con Apify, calcular indicadores de compra, ordenar oportunidades y gestionar tareas y campañas.</li></ul>
+        <details>
+          <summary>Ver detalle</summary>
+          <h4>Contribución</h4><ul class=""><li>Mi aporte: Cambios de realtime en API y manejo de trabajos, catálogos y perfiles.</li><li>Mi aporte: Ajuste de Vite para el flujo de desarrollo Tauri.</li></ul>
+          <h4>Resultados</h4><ul class=""><li>Flujo que evalúa y clasifica oportunidades de compra con un cálculo reproducible.</li></ul>
+          
+          
+          
+          <p><a href="https://github.com/nestortada/supplier-intelligence-platform" rel="noopener noreferrer">Repositorio</a></p>
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Proyecto académico|tech:Docker|tech:Docker Compose|tech:FastAPI|tech:HTTPX|tech:openpyxl|tech:pytest|tech:React|tech:Render|tech:SQLite|tech:Testing Library" aria-labelledby="p-sabana-certificado">
+        <p class="eyebrow">Proyecto académico</p>
+        <h3 id="p-sabana-certificado">Sabana Certificado</h3>
+        <ul class=""><li>Sabana Certificado — Carga y normalización de Excel/CSV, filtros por profesor, ciclo, materia y componente, deduplicación de secciones combinadas, cálculo de horas y vista previa del reporte.</li></ul>
+        <details>
+          <summary>Ver detalle</summary>
+          <h4>Contribución</h4><ul class=""><li>Mi aporte: Desarrollé el software, con carga y validación de Excel o CSV, cálculo de horas y reporte, API con FastAPI y SQLite e interfaz con React y Vite.</li></ul>
+          <h4>Resultados</h4><ul class=""><li>Con este proyecto, el equipo ARCOV obtuvo el segundo puesto en el IN DES Challenge 2026 de la Universidad de La Sabana.</li></ul>
+          <h4>Tecnologías</h4><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>FastAPI</li><li>HTTPX</li><li>openpyxl</li><li>pytest</li><li>React</li><li>Render</li><li>SQLite</li><li>Testing Library</li></ul>
+          <figure class="diagram"><img src="assets/diagrams/sabana-certificado-es-CO.svg" alt="Reconstrucción inferida del repositorio: Sabana Certificado" loading="lazy" width="900" height="350"><figcaption>Reconstrucción inferida del repositorio</figcaption></figure>
+          <h4>Límites</h4><ul class=""><li>Las métricas proceden de entornos sintéticos o simulados.</li></ul>
+          
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Proyecto personal" aria-labelledby="p-portafolio-profesional">
+        <p class="eyebrow">Proyecto personal</p>
+        <h3 id="p-portafolio-profesional">Portafolio profesional</h3>
+        <ul class=""><li>Portafolio web de proyectos con navegación por categorías, traducciones y preferencias de accesibilidad.</li></ul>
+        <details>
+          <summary>Ver detalle</summary>
+          <h4>Contribución</h4><ul class=""><li>Mi aporte: Rediseño, soporte de preferencias de accesibilidad e idioma.</li><li>Mi aporte: Actualización de categorías, carruseles, traducciones y tema.</li><li>Mi aporte: Cambio al flujo de búsqueda de la página principal y PR de entradas del portafolio.</li></ul>
+          <h4>Resultados</h4><ul class=""><li>El sitio organiza los proyectos y se adapta a las preferencias de lectura.</li></ul>
+          
+          
+          
+          <p><a href="https://github.com/nestortada/portafolio" rel="noopener noreferrer">Repositorio</a></p>
+        </details>
+      </article>
+      <article class="card" data-tags="cat:Proyecto profesional|tech:Firebase|tech:Flask|tech:Gemini|tech:Server-Sent Events|tech:WhatsApp Cloud API" aria-labelledby="p-atenia-agente-de-ia-para-whatsapp">
+        <p class="eyebrow">Proyecto profesional</p>
+        <h3 id="p-atenia-agente-de-ia-para-whatsapp">AtenIA, agente de IA para WhatsApp</h3>
+        <ul class=""><li>Agente de IA que responde consultas por WhatsApp con base en documentos y se administra desde un panel web.</li></ul>
+        <details>
+          <summary>Ver detalle</summary>
+          <h4>Contribución</h4><ul class=""><li>Proyecto para el Centro Internacional de Lenguas y Culturas Extranjeras de la Universidad de La Sabana. Parte de la plantilla pública python-whatsapp-bot, de Dave Ebbelaar.</li><li>Mi aporte: Desarrollé el backend en Flask, el panel administrativo en React y las integraciones con WhatsApp, Gemini y Firebase, además de las pruebas automatizadas, la documentación y la configuración de despliegue.</li></ul>
+          <h4>Resultados</h4><ul class=""><li>Quedó listo para producción. No se usó con usuarios reales.</li></ul>
+          <h4>Tecnologías</h4><ul class="tech"><li>Firebase</li><li>Flask</li><li>Gemini</li><li>Server-Sent Events</li><li>WhatsApp Cloud API</li></ul>
+          
+          
+          
+        </details>
+      </article>
+    </div>
+  </section>
+  <section id="experience" aria-labelledby="h-experience">
+    <h2 id="h-experience">Experiencia</h2>
+    <ul class=""><li>Practicante de OSP — Belcorp · agosto de 2026 – actualidad (finalización prevista: febrero de 2027)</li><li>Micropracticante en el Centro de Lenguas — Universidad de La Sabana · enero de 2026 – junio de 2026</li><li>Monitor de Procesos Estocásticos — Universidad de La Sabana · enero de 2025 – junio de 2025</li><li>Analista en el sector deportivo (PAT) — Universidad de La Sabana · junio de 2024 – noviembre de 2026</li></ul>
+  </section>
+  <section id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contacto</h2>
+    <ul><li><a href="https://www.linkedin.com/in/nestortada" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/nestortada" rel="noopener noreferrer">GitHub</a></li><li><a href="mailto:nestorandrestabaresdavid@gmail.com" rel="noopener noreferrer">Email</a>: nestorandrestabaresdavid@gmail.com</li></ul>
+  </section>
+</main>
+<footer class="foot"><p>Néstor Andrés Tabares David</p></footer>
 </body>
-
 </html>
